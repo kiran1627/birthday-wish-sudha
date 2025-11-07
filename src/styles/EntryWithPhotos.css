@@ -1,0 +1,259 @@
+/* Fullscreen cinematic entry */
+.entry-fullscreen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.entry-fullscreen.fade-out {
+    opacity: 0;
+    transform: scale(1.03);
+}
+
+/* Background slideshow */
+.bg-slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 2.4s ease, transform 4s ease;
+    filter: brightness(0.75) blur(0px);
+}
+
+.bg-photo.active {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(0.9);
+}
+
+/* Floating hearts background */
+.floating-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(145deg, #ff99b9, #ff4d6d);
+    transform: rotate(45deg);
+    border-radius: 4px;
+    animation: floatHeart 9s linear infinite;
+    opacity: 0.85;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -11px;
+    left: 0;
+}
+
+.heart::after {
+    left: 11px;
+    top: 0;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(45deg) scale(1);
+        opacity: 1;
+    }
+
+    60% {
+        transform: translateY(-60vh) rotate(55deg) scale(1.2);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(65deg) scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Overlay text */
+.overlay-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    z-index: 3;
+    padding: 0 20px;
+    background: radial-gradient(circle at center,
+            rgba(0, 0, 0, 0.2),
+            rgba(0, 0, 0, 0.6));
+    animation: fadeIn 2s ease forwards;
+}
+
+.entry-title {
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(255, 107, 129, 0.8),
+        0 0 24px rgba(255, 77, 109, 0.6);
+    margin-bottom: 14px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 8px rgba(255, 107, 129, 0.6),
+            0 0 18px rgba(255, 77, 109, 0.5);
+    }
+
+    to {
+        text-shadow: 0 0 18px rgba(255, 107, 129, 0.8),
+            0 0 30px rgba(255, 77, 109, 0.7);
+    }
+}
+
+.entry-desc {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #ffe6eb;
+    margin-bottom: 20px;
+}
+
+.enter-btn {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, #ff6b81, #ff4d6d);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+    transition: transform 0.25s ease;
+}
+
+.enter-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.bg-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+    /* focus upper part (face area) */
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 2.4s ease, transform 4s ease;
+    filter: brightness(0.8);
+}
+
+/* --------- beat-driven visual effects --------- */
+
+/* CSS variable --beat is 0..1; use it to amplify scale/brightness/glow */
+.entry-fullscreen {
+    --beat: 0;
+    /* default */
+}
+
+/* Make active photo subtly scale/pulse with beat and increase brightness/glow */
+.bg-photo {
+    transition: opacity 1200ms ease, transform 700ms cubic-bezier(.2, .9, .3, 1), filter 500ms ease, box-shadow 400ms ease;
+    will-change: transform, filter, opacity;
+}
+
+/* active image slightly brighter and scaled by beat */
+.bg-photo.active {
+    /* base scale 1.00, add up to +0.06 * beat */
+    transform: scale(calc(1 + (var(--beat) * 0.06)));
+    filter: brightness(calc(0.86 + (var(--beat) * 0.28))) saturate(calc(0.95 + (var(--beat) * 0.18))) drop-shadow(0 12px calc(8px + (var(--beat) * 8px)) rgba(255, 77, 109, calc(0.08 + (var(--beat) * 0.16))));
+    opacity: 1;
+}
+
+/* non-active images are slightly dimmer */
+.bg-photo:not(.active) {
+    filter: brightness(0.55) saturate(0.8) blur(0px);
+    opacity: 0;
+}
+
+/* optional: pulse overlay glow when beat high */
+.overlay-text {
+    transition: text-shadow 280ms ease, transform 400ms ease;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.entry-fullscreen[style*="--beat"] .overlay-text {
+    /* use calc to create a small pop on beats */
+    transform: translateY(calc(-1px * var(--beat)));
+    text-shadow:
+        0 6px 18px rgba(0, 0, 0, calc(0.12 + var(--beat) * 0.18)),
+        0 0 calc(6px + var(--beat) * 8px) rgba(255, 107, 129, calc(0.1 + var(--beat) * 0.5));
+}
+
+/* tiny floating play control when autoplay blocked */
+.tiny-play-control {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 120;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #ff6b81, #ff4d6d);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    box-shadow: 0 12px 28px rgba(255, 77, 109, 0.18);
+    cursor: pointer;
+    user-select: none;
+}
+
+
+/* Responsive */
+@media (max-width: 600px) {
+    .entry-title {
+        font-size: 1.9rem;
+    }
+
+    .entry-desc {
+        font-size: 1rem;
+    }
+}

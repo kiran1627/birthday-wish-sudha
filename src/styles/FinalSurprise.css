@@ -1,0 +1,331 @@
+/* FinalSurprise.css
+   Complete styling for FinalSurprise.jsx
+   Paste into src/styles/FinalSurprise.css
+*/
+
+/* Page wrapper */
+.final-page {
+    position: relative;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    padding: 36px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(255, 230, 238, 0.14), transparent 14%),
+        radial-gradient(1000px 500px at 90% 90%, rgba(220, 245, 255, 0.08), transparent 16%),
+        linear-gradient(180deg, #fff6fb 0%, #fff0f6 50%, #ffeef3 100%);
+    overflow: hidden;
+    color: #522433;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Confetti layer (behind content) */
+.confetti-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 8;
+    overflow: hidden;
+}
+
+/* Individual confetti pieces */
+.confetti {
+    position: absolute;
+    top: -6%;
+    width: 10px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0.95;
+    transform-origin: center;
+    will-change: transform, opacity;
+    animation: confettiFall 3600ms linear infinite;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08), inset 0 -6px 10px rgba(255, 255, 255, 0.06);
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-6vh) rotate(0deg) translateX(0);
+        opacity: 1;
+    }
+
+    40% {
+        transform: translateY(35vh) rotate(180deg) translateX(-6vw);
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translateY(120vh) rotate(360deg) translateX(12vw);
+        opacity: 0;
+    }
+}
+
+/* Main hero layout */
+.final-hero {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 32px;
+    align-items: center;
+    justify-items: center;
+    padding: 22px;
+    box-sizing: border-box;
+}
+
+/* Hero photo frame */
+.hero-photo-frame {
+    width: 100%;
+    max-width: 720px;
+    height: 72vh;
+    max-height: 720px;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 245, 248, 0.55));
+    box-shadow: 0 28px 80px rgba(200, 40, 90, 0.08), 0 6px 22px rgba(0, 0, 0, 0.06);
+    transition: transform 600ms cubic-bezier(.2, .9, .3, 1), box-shadow 400ms ease;
+    will-change: transform, box-shadow;
+}
+
+/* Gentle float/zoom animation for hero photo */
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    display: block;
+    transform-origin: center;
+    animation: heroFloat 9000ms ease-in-out infinite;
+    transition: transform 600ms ease, filter 480ms ease;
+}
+
+@keyframes heroFloat {
+    0% {
+        transform: scale(1) translateY(0px);
+    }
+
+    50% {
+        transform: scale(1.02) translateY(-6px);
+    }
+
+    100% {
+        transform: scale(1) translateY(0px);
+    }
+}
+
+/* Soft glow over the photo for cinematic look */
+.hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(60% 40% at 50% 40%, rgba(255, 255, 255, 0.06), transparent 20%),
+        linear-gradient(180deg, rgba(255, 245, 248, 0.05), rgba(0, 0, 0, 0.06));
+    mix-blend-mode: screen;
+    filter: blur(18px);
+}
+
+/* Content column on the right */
+.final-content {
+    width: 100%;
+    max-width: 440px;
+    text-align: left;
+    padding: 18px 8px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Heading and message */
+.final-content h1 {
+    font-size: 2.2rem;
+    margin: 0 0 6px 0;
+    color: #b82b57;
+    letter-spacing: -0.6px;
+    line-height: 1.05;
+    text-shadow: 0 8px 28px rgba(184, 43, 87, 0.08);
+}
+
+.final-content .msg {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #5b2b3b;
+    line-height: 1.5;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.0), rgba(255, 255, 255, 0.02));
+    padding-bottom: 6px;
+}
+
+/* Actions (download / back) */
+.final-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn {
+    display: inline-grid;
+    place-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.96rem;
+    background: linear-gradient(90deg, #ff8aa4, #ff5b78);
+    color: white;
+    box-shadow: 0 10px 30px rgba(255, 77, 109, 0.18);
+    transition: transform 180ms ease, box-shadow 220ms ease, opacity 150ms ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 18px 42px rgba(255, 77, 109, 0.22);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* Thumbnail row */
+.thumbs-row {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.thumb-btn {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 4px;
+    min-width: 72px;
+    min-height: 56px;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06), inset 0 -4px 8px rgba(255, 255, 255, 0.02);
+}
+
+.thumb-btn img {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.thumb-btn:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 77, 109, 0.22);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.thumb-btn.active {
+    border-color: rgba(255, 77, 109, 0.95);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 18px 44px rgba(255, 77, 109, 0.14);
+}
+
+/* Footer small note */
+.final-page .final-footer {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.78rem;
+    color: rgba(80, 30, 45, 0.6);
+    z-index: 30;
+}
+
+/* Responsive behavior */
+@media (max-width: 1024px) {
+    .final-hero {
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+        padding: 18px;
+    }
+
+    .hero-photo-frame {
+        height: 62vh;
+        max-height: 640px;
+    }
+
+    .final-content h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 780px) {
+    .final-hero {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .hero-photo-frame {
+        width: 100%;
+        height: 56vh;
+        max-height: 560px;
+        border-radius: 14px;
+    }
+
+    .final-content {
+        width: 100%;
+        max-width: 900px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .final-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .final-content .msg {
+        font-size: 1rem;
+    }
+
+    .thumbs-row {
+        justify-content: center;
+    }
+
+    .final-actions {
+        justify-content: center;
+    }
+}
+
+/* Accessibility focus outlines */
+.thumb-btn:focus,
+.btn:focus {
+    outline: 3px solid rgba(255, 120, 150, 0.22);
+    outline-offset: 4px;
+}
+
+/* Small polish: reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .hero-photo {
+        animation: none !important;
+        transition: none;
+    }
+
+    .confetti {
+        animation: none !important;
+    }
+
+    .thumb-btn,
+    .btn {
+        transition: none !important;
+    }
+}

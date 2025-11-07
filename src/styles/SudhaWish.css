@@ -1,0 +1,509 @@
+/* Reset & base */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    background: #fff;
+}
+
+/* Page container */
+.portal-page {
+    min-height: 100vh;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, #fff6fb 0%, #fff0f6 60%);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Hearts background (behind everything) */
+.hearts-bg {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-heart {
+    position: absolute;
+    bottom: -12%;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(180deg, rgba(255, 140, 175, 0.95), rgba(255, 77, 109, 0.95));
+    transform: rotate(45deg);
+    border-radius: 6px;
+    opacity: 0.92;
+    filter: blur(0.2px) drop-shadow(0 10px 26px rgba(255, 77, 109, 0.12));
+    animation: heartFloat 10s linear infinite;
+}
+
+.bg-heart::before,
+.bg-heart::after {
+    content: "";
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.bg-heart::before {
+    top: -28px;
+    left: 0;
+}
+
+.bg-heart::after {
+    left: 28px;
+    top: 0;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(45deg) scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        opacity: 0.9;
+    }
+
+    70% {
+        transform: translateY(-45vh) rotate(18deg) scale(0.95);
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(-10deg) scale(0.9);
+        opacity: 0;
+    }
+}
+
+/* Header */
+.portal-header {
+    z-index: 6;
+    text-align: center;
+    color: #7a1538;
+    margin-bottom: 12px;
+}
+
+.portal-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.portal-header .sub {
+    margin: 6px 0 0;
+    color: #8b2b4a;
+    opacity: 0.95;
+}
+
+/* Main area */
+.portal-main {
+    z-index: 6;
+    width: 100%;
+    max-width: 980px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* Portal wrapper */
+.portal-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+}
+
+/* The portal */
+.portal {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.9s cubic-bezier(.2, .9, .3, 1);
+    transform-origin: center;
+    box-shadow: 0 12px 40px rgba(160, 40, 80, 0.06);
+    z-index: 7;
+}
+
+.portal-center {
+    width: 58%;
+    height: 58%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 -4px 18px rgba(0, 0, 0, 0.08);
+    z-index: 9;
+}
+
+/* concentric rings */
+.portal-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.portal-rings span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.12);
+    transform: scale(1);
+    transition: transform 0.9s ease;
+    box-shadow: 0 0 40px rgba(255, 110, 140, 0.06);
+}
+
+.portal-rings span:nth-child(1) {
+    transform: scale(1.0);
+}
+
+.portal-rings span:nth-child(2) {
+    transform: scale(0.75);
+    width: 75%;
+    height: 75%;
+    border-style: solid;
+    opacity: 0.18;
+}
+
+.portal-rings span:nth-child(3) {
+    transform: scale(0.5);
+    width: 50%;
+    height: 50%;
+    border-style: dotted;
+    opacity: 0.12;
+}
+
+/* glow + sparkles */
+.portal-glow {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 118, 140, 0.18), rgba(255, 77, 109, 0.04));
+    filter: blur(18px);
+    opacity: 1;
+    transition: opacity 0.7s ease, transform 0.9s ease;
+}
+
+.sparkles i {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(255, 118, 140, 0.12);
+}
+
+.sparkles i:nth-child(1) {
+    left: 15%;
+    top: 22%;
+    transform: scale(0.9);
+    animation: sparkle 2.8s infinite;
+}
+
+.sparkles i:nth-child(2) {
+    right: 18%;
+    top: 28%;
+    transform: scale(0.7);
+    animation: sparkle 3.2s infinite;
+}
+
+.sparkles i:nth-child(3) {
+    left: 24%;
+    bottom: 18%;
+    transform: scale(0.6);
+    animation: sparkle 3.6s infinite;
+}
+
+.sparkles i:nth-child(4) {
+    right: 22%;
+    bottom: 24%;
+    transform: scale(0.8);
+    animation: sparkle 2.4s infinite;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0.1;
+        transform: scale(0.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 0.1;
+        transform: scale(0.6);
+    }
+}
+
+/* Portal open state */
+.portal.open {
+    transform: scale(1.18) rotate(-4deg);
+}
+
+.portal.open .portal-rings span:nth-child(1) {
+    transform: scale(1.15);
+}
+
+.portal.open .portal-rings span:nth-child(2) {
+    transform: scale(1.05);
+    opacity: 0.25;
+}
+
+.portal.open .portal-rings span:nth-child(3) {
+    transform: scale(0.9);
+    opacity: 0.18;
+}
+
+.portal.open .portal-glow {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: blur(28px);
+}
+
+/* particle swirl */
+.particle-layer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 8;
+    transform: translate(-50%, -50%);
+}
+
+/* decorative particle */
+.particle {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(180deg, #ff9db6, #ff4d6d);
+    transform-origin: center;
+    border-radius: 50%;
+    opacity: 0.95;
+    box-shadow: 0 8px 18px rgba(255, 77, 109, 0.12);
+    animation-name: particleSwirl;
+    animation-timing-function: cubic-bezier(.2, .9, .3, 1);
+    animation-fill-mode: forwards;
+}
+
+@keyframes particleSwirl {
+    0% {
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+        opacity: 1;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    60% {
+        transform: translate(-20vw, -28vh) rotate(160deg) scale(1);
+        opacity: 0.95;
+    }
+
+    100% {
+        transform: translate(-42vw, -60vh) rotate(360deg) scale(0.6);
+        opacity: 0;
+    }
+}
+
+/* photo particle (flies out from portal and fades) */
+.photo-particle {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    animation-name: photoFly;
+    animation-timing-function: cubic-bezier(.2, .9, .3, 1);
+    animation-fill-mode: forwards;
+}
+
+@keyframes photoFly {
+    0% {
+        transform: translate(-50%, 0) scale(0.75) rotate(0deg);
+        opacity: 1;
+    }
+
+    60% {
+        transform: translate(calc(var(--tx, -50%)), -28vh) scale(1.05) rotate(12deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(calc(var(--tx, -50%)), -40vh) scale(0.85) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+/* Reveal panel (message card) */
+.reveal-panel {
+    width: 84%;
+    max-width: 720px;
+    margin-top: 16px;
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2, .9, .3, 1);
+    z-index: 7;
+    pointer-events: none;
+}
+
+.reveal-panel.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.panel-inner {
+    background: linear-gradient(180deg, #fffef6, #fff9f2);
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 18px 40px rgba(160, 40, 80, 0.08);
+    color: #3f2b36;
+}
+
+.panel-inner h2 {
+    margin: 0 0 10px 0;
+    color: #b0426a;
+    font-size: 1.05rem;
+}
+
+.typed-message {
+    white-space: pre-wrap;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    color: #4b3b3b;
+    line-height: 1.5;
+    border-right: 2px solid #ff6b81;
+    padding-right: 4px;
+    min-height: 220px;
+    margin: 4px 0 8px;
+}
+
+/* photo thumbnails row */
+.photos-row {
+    display: flex;
+    gap: 14px;
+    /* even spacing */
+    justify-content: center;
+    /* center row horizontally */
+    align-items: center;
+    /* align tops evenly */
+    z-index: 7;
+    margin-top: 12px;
+}
+
+.photo-thumb {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    /* important: keeps subject centered */
+    border-radius: 12px;
+    box-shadow: 0 6px 26px rgba(255, 77, 109, 0.12);
+    transform: none !important;
+    /* ensure no rotation is applied */
+    transition: transform 240ms ease, opacity 240ms ease;
+}
+
+/* optional hover pop */
+.photo-thumb:hover {
+    transform: translateY(-6px) scale(1.04);
+}
+
+
+/* actions */
+.panel-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: #ff6b81;
+    color: white;
+}
+
+.btn.small {
+    padding: 7px 10px;
+    font-size: 0.9rem;
+}
+
+/* Footer */
+.portal-footer {
+    z-index: 6;
+    margin-top: 18px;
+    color: #7a1538;
+}
+
+/* responsive */
+@media (max-width: 720px) {
+    .portal {
+        width: 180px;
+        height: 180px;
+    }
+
+    .reveal-panel {
+        width: 95%;
+        max-width: 520px;
+        margin-top: 12px;
+    }
+
+    .typed-message {
+        font-size: 14px;
+        min-height: 180px;
+    }
+
+    .photo-thumb {
+        width: 86px;
+        height: 86px;
+    }
+
+    .photo-particle {
+        animation-duration: 1400ms !important;
+    }
+}
+
+.photo-particle {
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    transform-origin: center;
+    /* rotation applied here via inline style or JS */
+}
+
+/* helpers: CSS variables used to set horizontal target via inline style */
+/* For older browsers the transform calc fallback uses --tx var in the keyframes above */
